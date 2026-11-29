@@ -17,5 +17,13 @@ int main ()
         vector<pair<ll,ll>>v(n);
         for(auto &x: v)
         cin>>x.first>>x.second;
+
+        ll ans = LLONG_MAX;
+        for(auto it : v)
+        {
+            ll val = it.first + ((it.second-1)/2);
+            ans = min(ans,val);
+        }
+        cout<<ans<<'\n';
     }
 }

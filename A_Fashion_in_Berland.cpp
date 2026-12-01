@@ -1,24 +1,25 @@
-
 #include<bits/stdc++.h>
 using namespace std;
 
-typedef long long int ll;
-
-int main ()
+int main()
 {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
 
-    ll n, cnt = 0;
+    int n, o = 0;
     cin>>n;
 
-    for(ll i=0; i<n; i++)
+    for (int i = 0; i < n; i++)
     {
-        ll x;
+        int x;
         cin>>x;
 
-        if(x == 0)
-        cnt++;
+        if(x == 1)
+        o++;
     }
-    cout<<(cnt > 1 ? "NO": "YES")<<'\n';
+
+    if(n == 1)
+    o--;
+
+    cout<<(o == n - 1 ? "YES" : "NO")<<'\n';
 }

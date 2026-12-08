@@ -10,13 +10,13 @@ int main()
     cin.tie(nullptr);
 
     ll t;
-    cin >> t;
+    cin>>t;
 
     while(t--)
     {
         ll n;
         string s;
-        cin >> n >> s;
+        cin>>n>>s;
 
         if(n % 2 != 0)
         {
@@ -35,6 +35,6 @@ int main()
             }
         }
 
-        cout << (f ? "YES" : "NO") << '\n';
+        cout<<(f ? "YES" : "NO")<<'\n';
     }
 }

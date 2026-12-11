@@ -10,42 +10,57 @@ int main()
     cin.tie(nullptr);
 
     ll t;
-    cin >> t;
+    cin>>t;
 
     while(t--)
     {
         ll n;
-        cin >> n;
+        cin>>n;
 
-        vector<ll> f;
+        ll a = -1, b = -1, c = -1;
 
-        for(ll i = 2; i <= n/2; i++)
+        for(ll i = 2; i * i <= n; i++)
         {
             if(n % i == 0)
-            f.push_back(i);
-        }
-
-        bool found = false;
-
-        for(ll i = 0; i < f.size() && !found; i++)
-        {
-            for(ll j = i+1; j < f.size() && !found; j++)
             {
-                if(n % (f[i] * f[j]) != 0)
-                continue;
-
-                ll c = n / (f[i] * f[j]);
-
-                if(c >= 2 && c != f[i] && c != f[j])
-                {
-                    cout << "YES\n";
-                    cout << f[i] << " " << f[j] << " " << c << "\n";
-                    found = true;
-                }
+                a = i;
+                n /= i;
+                break;
             }
         }
 
-        if(!found)
-        cout << "NO\n";
+        if(a == -1)
+        {
+            cout << "NO\n";
+            continue;
+        }
+
+        for(ll i = 2; i * i <= n; i++)
+        {
+            if(n % i == 0 && i != a)
+            {
+                b = i;
+                n /= i;
+                break;
+            }
+        }
+
+        if(b == -1)
+        {
+            cout << "NO\n";
+            continue;
+        }
+
+        c = n;
+
+        if(c > 1 && c != a && c != b)
+        {
+            cout << "YES\n";
+            cout << a << " " << b << " " << c << "\n";
+        }
+        else
+        {
+            cout<<"NO\n";
+        }
     }
 }

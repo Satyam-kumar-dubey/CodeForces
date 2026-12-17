@@ -1,8 +1,7 @@
-
 #include<bits/stdc++.h>
 using namespace std;
 
-int main ()
+int main()
 {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
@@ -12,31 +11,25 @@ int main ()
 
     while(t--)
     {
-        int n,x;
+        int n, x;
         cin>>n>>x;
 
-        bool ins = false;
-        vector<int>v;
-        for(int i=0; i<n; i++)
+        int mx = 0;
+        long long sum = 0, front = x;
+
+        for(int i = 0; i < n; i++)
         {
             int el;
             cin>>el;
 
-            if(el <= x && !ins)
-            {
-                v.push_back(x);
-                v.push_back(el);
-                ins = true;
-            }
-            else
-            v.push_back(el);
-        }
-        int mx = v[0], a = v[0];
-        for(int i=1; i<v.size(); i++)
-        {
-            mx = max(mx,v[i]);
-            a += mx;
-            cout<<a<<" ";
+            mx = max(mx, el);
+
+            sum += mx;
+            front += max(mx, x);
+
+            long long back = sum + max(mx, x);
+
+            cout<<max(front, back)<<" ";
         }
         cout<<'\n';
     }

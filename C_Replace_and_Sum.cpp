@@ -1,49 +1,54 @@
 
-#include<iostream>
-#include<vector>
-#include<algorithm>
+#include<bits/stdc++.h>
 using namespace std;
 
 int main ()
 {
-    int test;
-    cin>>test;
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
 
-    while(test--)
+    int t;
+    cin>>t;
+
+    while(t--)
     {
-        int size, noOfAns;
-        cin>>size>>noOfAns;
-        vector<int>first(size),second(size);
-        
-        for(int i=0; i<size; i++)
-        cin>>first[i];
-        for(int i=0; i<size; i++)
-        cin>>second[i];
+        int n,q;
+        cin>>n>>q;
 
-        vector<long long>maxi(size);
-        for(int i=0; i<size; i++)
-        maxi[i] = max(first[i],second[i]);
+        vector<int>a(n),b(n);
+        for(auto &x : a)
+        cin>>x;
+        for(auto &x : b)
+        cin>>x;
 
-        for(int i=size-2; i>=0; i--)
-        maxi[i] = max(maxi[i],maxi[i+1]);
+        vector<int>f(n);
+        for(int i=0; i<n; i++)
+        f[i] = max(a[i],b[i]);
 
-        vector<long long>preSum(size);
-        preSum[0] = maxi[0];
-
-        for(int i=1; i<size; i++)
-        preSum[i] = preSum[i-1] + maxi[i];
-
-        while(noOfAns--)
+        for(int i=n-2; i>=0; i--)
         {
-            int left,right;
-            cin>>left>>right;
-            
-            left--;
-            right--;
-
-            long long ans = preSum[right] - (left > 0 ? preSum[left-1] : 0);
-            cout<<ans<<" ";
+            if(f[i] < f[i+1])
+            f[i] = f[i+1];
         }
-        cout<<endl;
+
+        vector<int>ps(n);
+        ps[0] = f[0];
+
+        for(int i=1; i<n; i++)
+        ps[i] = f[i] + ps[i-1];
+
+        while(q--)
+        {
+            int l,r;
+            cin>>l>>r;
+
+            l--;
+            r--;
+            if(l == 0)
+            cout<<ps[r]<<" ";
+            else
+            cout<<ps[r]-ps[l-1]<<" ";
+        }
+        cout<<'\n';
     }
 }

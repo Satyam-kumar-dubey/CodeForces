@@ -13,18 +13,43 @@ int main ()
     while(t--)
     {
         string s;
-        int n;
-        cin>>s>>n;
+        cin>>s;
 
-        string tr = "1100";
-        for(int i=0; i<n; i++)
+        int n = s.size();
+
+        int q;
+        cin>>q;
+
+        int cnt = 0;
+
+        for(int i=0; i+3<n; i++)
+        {
+            if(s.substr(i,4) == "1100")
+            cnt++;
+        }
+
+        while(q--)
         {
             int id,val;
             cin>>id>>val;
 
-            char c = val + '0';
-            s[id-1] = c;
-            cout<<(s.find(tr) != string::npos ? "YES" : "NO")<<'\n';
+            id--;
+
+            for(int i=max(0,id-3); i<=min(id,n-4); i++)
+            {
+                if(s.substr(i,4) == "1100")
+                cnt--;
+            }
+
+            s[id] = val + '0';
+
+            for(int i=max(0,id-3); i<=min(id,n-4); i++)
+            {
+                if(s.substr(i,4) == "1100")
+                cnt++;
+            }
+
+            cout<<(cnt > 0 ? "YES" : "NO")<<'\n';
         }
     }
 }
